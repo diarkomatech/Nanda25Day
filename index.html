@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Selamat Ulang Tahun, Shafira Nanda Widjaya!</title>
+  <meta name="description" content="Sebuah halaman kecil untuk merayakan ulang tahun Shafira Nanda Widjaya.">
+
+  <!-- Ikon tab browser -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+
+  <!-- Gambar pratinjau saat link dibagikan di WhatsApp/IG.
+       GANTI setelah situs online, pakai URL lengkap. Contoh:
+       https://USERNAME-ANDA.github.io/hbd-shafira/img/hero.jpg -->
+  <meta property="og:title" content="Selamat Ulang Tahun, Shafira!">
+  <meta property="og:description" content="Ada sesuatu untukmu di sini.">
+  <meta property="og:image" content="img/hero.jpg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Kelopak sakura berjatuhan -->
+<canvas id="sakura-canvas"></canvas>
+
+<!-- Tombol musik (otomatis hilang kalau img/lagu.mp3 tidak ada) -->
+<!-- Musik latar. Taruh file bernama lagu.mp3 di dalam folder img/
+     Format .m4a dan .ogg juga diterima, tinggal sesuaikan namanya.
+     Kalau tidak ada satu pun, tombol musiknya tidak akan muncul. -->
+<audio id="musik" loop preload="metadata">
+  <source src="img/lagu.mp3" type="audio/mpeg">
+  <source src="img/lagu.m4a" type="audio/mp4">
+  <source src="img/lagu.ogg" type="audio/ogg">
+</audio>
+<button id="tombol-musik" type="button" aria-label="Nyalakan atau matikan musik"
+        class="hidden fixed bottom-5 right-5 z-50 h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg backdrop-blur transition hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-pink-300">
+  <span id="ikon-musik" class="text-xl">🔇</span>
+</button>
+
+
+<!-- ══════════ BAGIAN 1: Pembuka ══════════ -->
+<header class="relative flex h-screen min-h-[560px] items-center justify-center overflow-hidden text-white"
+        style="background: linear-gradient(140deg, #2c3e50 0%, #4a6fa5 55%, #FFB7C5 100%);">
+
+  <!-- Foto latar. Kalau img/hero.jpg tidak ada, gradasi di atas yang dipakai. -->
+  <img id="hero-foto" src="img/hero.jpg" alt="" class="absolute inset-0 h-full w-full object-cover">
+
+  <div class="absolute inset-0 bg-black/45"></div>
+
+  <div class="relative z-10 p-6 text-center" data-aos="fade-in" data-aos-duration="1500">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-[0.35em] opacity-80">21 Juli &middot; 25 Tahun</p>
+    <h1 class="font-anime text-4xl leading-tight drop-shadow-lg sm:text-5xl md:text-7xl">
+      Selamat Ulang Tahun,<br>Shafira!
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg font-semibold drop-shadow sm:text-xl">
+      Hari ini sepenuhnya milikmu. Geser ke bawah, ya.
+    </p>
+    <div id="penghitung" class="mt-8 text-xl font-semibold leading-relaxed tracking-widest sm:text-2xl"></div>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 animate-bounce opacity-80" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+    </svg>
+  </div>
+</header>
+
+
+<main class="container mx-auto p-6 md:p-12">
+
+  <!-- ══════════ Kartu ucapan ══════════ -->
+  <section class="my-12 md:my-20" data-aos="fade-up" data-bagian-kartu>
+    <div class="mx-auto max-w-xs sm:max-w-sm">
+      <video id="kartu" class="w-full rounded-2xl border-4 border-white shadow-2xl"
+             poster="img/kartu-poster.jpg" autoplay loop muted playsinline controls preload="metadata">
+        <source src="img/kartu.mp4" type="video/mp4">
+      </video>
+      <p class="mt-4 text-center text-sm opacity-60">Ketuk ikon suara di video untuk mendengarkan</p>
+    </div>
+  </section>
+
+  <!-- ══════════ BAGIAN 2: Surat ══════════ -->
+  <!-- GANTI seluruh isi surat di bawah ini dengan kata-katamu sendiri -->
+  <section class="mx-auto my-16 max-w-3xl text-center md:my-24" data-aos="fade-up">
+    <h2 class="font-anime mb-8 text-4xl text-sakura drop-shadow-sm md:text-5xl">Sepucuk Surat Untukmu</h2>
+    <div class="space-y-5 rounded-lg bg-white p-8 text-left text-lg leading-relaxed shadow-lg">
+      <p>Hai Shafira,</p>
+      <p>Selamat ulang tahun yang ke-25.</p>
+      <p>
+        Sebenarnya aku bisa cukup mengucapkannya pagi ini sambil menyodorkan kopi,
+        dan kamu pasti tetap senang. Tapi ada hal-hal yang lebih mudah kutulis
+        daripada kuucapkan langsung, jadi izinkan aku memakai halaman ini sebentar.
+      </p>
+      <p>
+        Terima kasih sudah menjalani hari-hari yang biasa-biasa saja bersamaku —
+        hari yang tidak ada fotonya, yang tidak diceritakan ke siapa pun. Justru
+        bagian itu yang paling aku syukuri.
+      </p>
+      <p>
+        Terima kasih juga sudah bertahan di hari-hari aku sedang sulit, dan tetap
+        tinggal waktu aku belum jadi versi terbaik diriku.
+      </p>
+      <p>
+        Semoga tahun ini kamu sehat terus, dan hal-hal yang selama ini kamu
+        perjuangkan diam-diam mulai kelihatan hasilnya. Apa pun itu, aku ikut.
+      </p>
+      <p>Selamat ulang tahun, sayang.</p>
+      <p class="mt-8 text-right italic">
+        <!-- GANTI dengan namamu atau panggilan darinya -->
+        — [Nama Anda]
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══════════ BAGIAN 3: Linimasa cerita ══════════ -->
+  <section class="my-16 md:my-24" data-bagian>
+    <h2 class="font-anime mb-12 text-center text-4xl md:text-5xl" data-aos="fade-up">Alur Ceritamu</h2>
+    <div class="space-y-16">
+
+      <div class="flex flex-col items-center gap-8 md:flex-row" data-aos="fade-right">
+        <img src="img/cerita-1.jpg" alt="" data-foto-cerita
+             class="w-full rounded-lg border-4 border-white shadow-xl md:w-1/2">
+        <div class="text-center md:text-left">
+          <h3 class="font-anime text-2xl text-sakura">Pertama Kali Bertemu</h3>
+          <p class="mt-2 text-lg">Ceritakan bagaimana kalian pertama kali bertemu di sini.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-8 md:flex-row-reverse" data-aos="fade-left">
+        <img src="img/cerita-2.jpg" alt="" data-foto-cerita
+             class="w-full rounded-lg border-4 border-white shadow-xl md:w-1/2">
+        <div class="text-center md:text-right">
+          <h3 class="font-anime text-2xl text-sakura">Saat Semuanya Terasa Pas</h3>
+          <p class="mt-2 text-lg">Tulis momen saat kamu tahu dia orangnya di sini.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-8 md:flex-row" data-aos="fade-right">
+        <img src="img/cerita-3.jpg" alt="" data-foto-cerita
+             class="w-full rounded-lg border-4 border-white shadow-xl md:w-1/2">
+        <div class="text-center md:text-left">
+          <h3 class="font-anime text-2xl text-sakura">Hal Kecil yang Cuma Kita Berdua Paham</h3>
+          <p class="mt-2 text-lg">Ceritakan kebiasaan atau lelucon yang cuma kalian mengerti di sini.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-8 md:flex-row-reverse" data-aos="fade-left">
+        <img src="img/cerita-4.jpg" alt="" data-foto-cerita
+             class="w-full rounded-lg border-4 border-white shadow-xl md:w-1/2">
+        <div class="text-center md:text-right">
+          <h3 class="font-anime text-2xl text-sakura">Sampai Hari Ini</h3>
+          <p class="mt-2 text-lg">Tulis harapanmu untuk perjalanan kalian ke depan di sini.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════ BAGIAN 4: Hal-hal favorit ══════════ -->
+  <section class="my-16 md:my-24" data-bagian>
+    <h2 class="font-anime mb-12 text-center text-4xl md:text-5xl" data-aos="fade-up">Hal-Hal Kesukaanmu</h2>
+    <div class="relative">
+      <button id="geser-kiri" type="button" aria-label="Geser ke kiri"
+              class="absolute left-0 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/80 p-2 opacity-0 shadow-md transition hover:bg-white focus-visible:opacity-100 md:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sakura" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button id="geser-kanan" type="button" aria-label="Geser ke kanan"
+              class="absolute right-0 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/80 p-2 opacity-0 shadow-md transition hover:bg-white focus-visible:opacity-100 md:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-sakura" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div id="geser-favorit" class="scrollbar-hide -mx-4 flex snap-x snap-mandatory overflow-x-auto scroll-smooth p-4">
+        <div id="isi-favorit" class="flex snap-x snap-mandatory gap-8">
+
+          <div class="w-10/12 flex-shrink-0 snap-center sm:w-1/2 md:w-1/3 lg:w-1/4" data-slot data-aos="fade-up" data-aos-delay="100">
+            <div class="h-full rounded-lg bg-white p-6 text-center shadow-lg">
+              <img src="img/favorit-1.jpg" alt="" data-foto-hapus class="mb-4 h-80 w-full rounded-md object-cover">
+              <h3 class="font-anime text-2xl text-sakura">Judul 1</h3>
+              <p class="mt-2">Tulis keterangannya di sini.</p>
+            </div>
+          </div>
+
+          <div class="w-10/12 flex-shrink-0 snap-center sm:w-1/2 md:w-1/3 lg:w-1/4" data-slot data-aos="fade-up" data-aos-delay="200">
+            <div class="h-full rounded-lg bg-white p-6 text-center shadow-lg">
+              <img src="img/favorit-2.jpg" alt="" data-foto-hapus class="mb-4 h-80 w-full rounded-md object-cover">
+              <h3 class="font-anime text-2xl text-sakura">Judul 2</h3>
+              <p class="mt-2">Tulis keterangannya di sini.</p>
+            </div>
+          </div>
+
+          <div class="w-10/12 flex-shrink-0 snap-center sm:w-1/2 md:w-1/3 lg:w-1/4" data-slot data-aos="fade-up" data-aos-delay="300">
+            <div class="h-full rounded-lg bg-white p-6 text-center shadow-lg">
+              <img src="img/favorit-3.jpg" alt="" data-foto-hapus class="mb-4 h-80 w-full rounded-md object-cover">
+              <h3 class="font-anime text-2xl text-sakura">Judul 3</h3>
+              <p class="mt-2">Tulis keterangannya di sini.</p>
+            </div>
+          </div>
+
+          <div class="w-10/12 flex-shrink-0 snap-center sm:w-1/2 md:w-1/3 lg:w-1/4" data-slot data-aos="fade-up" data-aos-delay="400">
+            <div class="h-full rounded-lg bg-white p-6 text-center shadow-lg">
+              <img src="img/favorit-4.jpg" alt="" data-foto-hapus class="mb-4 h-80 w-full rounded-md object-cover">
+              <h3 class="font-anime text-2xl text-sakura">Judul 4</h3>
+              <p class="mt-2">Tulis keterangannya di sini.</p>
+            </div>
+          </div>
+
+          <div class="w-10/12 flex-shrink-0 snap-center sm:w-1/2 md:w-1/3 lg:w-1/4" data-slot data-aos="fade-up" data-aos-delay="500">
+            <div class="h-full rounded-lg bg-white p-6 text-center shadow-lg">
+              <img src="img/favorit-5.jpg" alt="" data-foto-hapus class="mb-4 h-80 w-full rounded-md object-cover">
+              <h3 class="font-anime text-2xl text-sakura">Judul 5</h3>
+              <p class="mt-2">Tulis keterangannya di sini.</p>
+            </div>
+          </div>
+
+          <div class="w-10/12 flex-shrink-0 snap-center sm:w-1/2 md:w-1/3 lg:w-1/4" data-slot data-aos="fade-up" data-aos-delay="600">
+            <div class="h-full rounded-lg bg-white p-6 text-center shadow-lg">
+              <img src="img/favorit-6.jpg" alt="" data-foto-hapus class="mb-4 h-80 w-full rounded-md object-cover">
+              <h3 class="font-anime text-2xl text-sakura">Judul 6</h3>
+              <p class="mt-2">Tulis keterangannya di sini.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ BAGIAN 5: Galeri ══════════ -->
+  <section class="my-16 md:my-24" data-bagian>
+    <h2 class="font-anime mb-3 text-center text-4xl md:text-5xl" data-aos="fade-up">Kenangan Kita</h2>
+    <p class="mb-12 text-center text-lg opacity-70">Klik salah satu untuk memperbesar</p>
+    <div id="galeri" class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <a href="img/galeri-1.jpg"  data-slot data-aos="zoom-in" class="block h-48 w-full md:h-64"><img src="img/galeri-1.jpg"  data-foto-hapus alt="Kenangan 1"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-2.jpg"  data-slot data-aos="zoom-in" data-aos-delay="100"  class="block h-48 w-full md:h-64"><img src="img/galeri-2.jpg"  data-foto-hapus alt="Kenangan 2"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-3.jpg"  data-slot data-aos="zoom-in" data-aos-delay="200"  class="block h-48 w-full md:h-64"><img src="img/galeri-3.jpg"  data-foto-hapus alt="Kenangan 3"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-4.jpg"  data-slot data-aos="zoom-in" data-aos-delay="300"  class="block h-48 w-full md:h-64"><img src="img/galeri-4.jpg"  data-foto-hapus alt="Kenangan 4"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-5.jpg"  data-slot data-aos="zoom-in" data-aos-delay="400"  class="block h-48 w-full md:h-64"><img src="img/galeri-5.jpg"  data-foto-hapus alt="Kenangan 5"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-6.jpg"  data-slot data-aos="zoom-in" data-aos-delay="500"  class="block h-48 w-full md:h-64"><img src="img/galeri-6.jpg"  data-foto-hapus alt="Kenangan 6"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-7.jpg"  data-slot data-aos="zoom-in" data-aos-delay="600"  class="block h-48 w-full md:h-64"><img src="img/galeri-7.jpg"  data-foto-hapus alt="Kenangan 7"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+      <a href="img/galeri-8.jpg"  data-slot data-aos="zoom-in" data-aos-delay="700"  class="block h-48 w-full md:h-64"><img src="img/galeri-8.jpg"  data-foto-hapus alt="Kenangan 8"  class="h-full w-full rounded-lg border-4 border-white object-cover shadow-lg transition-transform duration-300 hover:scale-105"></a>
+    </div>
+  </section>
+
+
+  <!-- ══════════ Lagu ══════════ -->
+  <section class="my-16 md:my-24" data-aos="fade-up">
+    <h2 class="font-anime mb-3 text-center text-4xl md:text-5xl">Lagu Untukmu</h2>
+    <p class="mb-10 text-center text-lg opacity-70">Kahitna &mdash; Selamat Ulang Tahun Cinta</p>
+    <div class="mx-auto max-w-xl">
+      <iframe style="border-radius:12px"
+              src="https://open.spotify.com/embed/track/0LKemaCtVzkDG4H4OdFECz?utm_source=generator"
+              width="100%" height="152" frameborder="0" loading="lazy"
+              title="Kahitna - Selamat Ulang Tahun Cinta"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </section>
+
+  <!-- ══════════ BAGIAN 6: Penutup ══════════ -->
+  <section class="my-16 md:my-24" data-aos="fade-up">
+    <div class="mx-auto max-w-4xl overflow-hidden rounded-lg bg-navy p-10 text-center text-white shadow-2xl md:p-16">
+      <p class="text-3xl" aria-hidden="true">🎂</p>
+      <h2 class="font-anime mt-4 text-3xl leading-snug sm:text-4xl md:text-5xl">
+        Selamat Ulang Tahun,<br>Shafira Nanda Widjaya
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-lg opacity-90">
+        Terima kasih sudah jadi rumah. Semoga tahun ini jauh lebih baik dari yang kamu bayangkan.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="bg-navy p-8 text-center text-white">
+  <p>Nikmati harimu sepenuhnya, sayang.</p>
+  <p class="mt-2 text-sm opacity-60">Dibuat dengan sepenuh hati.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
