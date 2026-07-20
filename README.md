@@ -46,24 +46,19 @@ kalau Anda tulis ulang dengan kata-kata sendiri.
 
 ## Soal lagunya
 
-**Musik latar: taruh file bernama `lagu.mp3` di dalam folder `img/`.** Itu saja —
-tidak ada kode yang perlu diubah. Tombol 🎵 muncul sendiri di pojok kanan bawah
-begitu filenya terbaca. Nama `lagu.m4a` dan `lagu.ogg` juga diterima.
-Keterangan lengkapnya ada di `img/TARUH-LAGU-DI-SINI.md`.
+**Taruh file bernama `lagu.mp3` di dalam folder `img/`.** Itu saja — tidak ada
+kode yang perlu diubah. Tombol 🎵 muncul sendiri di pojok kanan bawah begitu
+filenya terbaca, dan musik mulai pada sentuhan pertama pengunjung. Nama
+`lagu.m4a` dan `lagu.ogg` juga diterima. Keterangan lengkap ada di
+`img/TARUH-LAGU-DI-SINI.md`.
 
-File MP3 Kahitna yang Anda kirim tidak ikut disertakan. Mengunggah rekaman utuh
-lagu berhak cipta ke situs publik sama dengan mendistribusikannya tanpa lisensi,
-dan repo bisa ditutup GitHub lewat laporan DMCA — biasanya justru di saat paling
-tidak diinginkan. Untuk lagu penggantinya, ambil dari **YouTube Audio Library**
-(YouTube Studio → Audio Library), **Pixabay Music**, atau **Free Music Archive**.
-Ketiganya gratis dan boleh dipakai di situs publik.
+Kalau filenya belum ada, tombolnya tidak muncul dan halaman tetap jalan normal.
 
-Lagu Kahitna-nya tetap ada di halaman, lewat bagian **"Lagu Untukmu"** yang berisi
-pemutar Spotify resmi *Selamat Ulang Tahun Cinta*. Legal, tampil dengan sampul
-albumnya, dan Kahitna tetap dapat royalti.
-
-Kalau Shafira menekan play di pemutar Spotify itu, musik latar berhenti sendiri
-supaya dua lagu tidak berbunyi bersamaan.
+Satu hal yang perlu diingat: repo ini publik. Mengunggah rekaman utuh lagu
+berhak cipta ke situs publik berarti mendistribusikannya tanpa lisensi, dan
+GitHub bisa menutup repo lewat laporan DMCA. Untuk aman, ambil lagu dari
+**YouTube Audio Library** (YouTube Studio → Audio Library), **Pixabay Music**,
+atau **Free Music Archive**. Ketiganya gratis dan boleh dipakai di situs publik.
 
 ## Kalau ada masalah
 

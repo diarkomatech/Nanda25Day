@@ -163,16 +163,6 @@ document.addEventListener('DOMContentLoaded', function () {
         jeda();
       }
     });
-
-    // Kalau pemutar Spotify ditekan, musik latar berhenti sendiri
-    // supaya dua lagu tidak berbunyi bersamaan.
-    window.addEventListener('blur', function () {
-      const fokus = document.activeElement;
-      if (fokus && fokus.tagName === 'IFRAME' && !musik.paused) {
-        dimatikanSengaja = true;
-        jeda();
-      }
-    });
   }
 
 
