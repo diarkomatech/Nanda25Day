@@ -13,19 +13,13 @@ Berbasis template [Harmann60/Happy-Birthday](https://github.com/Harmann60/Happy-
 
 Total seluruh isi: sekitar 3,5 MB. Ringan dibuka pakai kuota.
 
-## Tinggal 3 hal yang perlu Anda isi
+## Semua sudah final
 
-Semuanya di dalam `index.html`. Buka file itu, cari teksnya, ganti.
+Tidak ada teks contoh yang tersisa. Bagian **Best Moment** dan **About You**
+sekarang berisi foto saja tanpa judul maupun keterangan.
 
-| Cari                             | Ganti dengan                            | Jumlah |
-|----------------------------------|-----------------------------------------|--------|
-| `[Nama Anda]`                    | Nama atau panggilan Anda darinya        | 1      |
-| `Ceritakan bagaimana kalian…` dsb| Isi cerita tiap bagian linimasa         | 4      |
-| `Judul 1` … `Judul 6`            | Judul tiap kartu di "Hal-Hal Kesukaanmu"| 6      |
-| `Tulis keterangannya di sini.`   | Keterangan tiap kartu                   | 6      |
-
-Surat di bagian atas boleh dipakai apa adanya, tapi akan jauh lebih berkesan
-kalau Anda tulis ulang dengan kata-kata sendiri.
+Kalau nanti ingin mengubah isi surat, buka `index.html` dan cari
+"Sayangnyaa maszehh" — seluruh suratnya ada di situ.
 
 ## Cara memasang
 
@@ -46,19 +40,21 @@ kalau Anda tulis ulang dengan kata-kata sendiri.
 
 ## Soal lagunya
 
-**Taruh file bernama `lagu.mp3` di dalam folder `img/`.** Itu saja — tidak ada
-kode yang perlu diubah. Tombol 🎵 muncul sendiri di pojok kanan bawah begitu
-filenya terbaca, dan musik mulai pada sentuhan pertama pengunjung. Nama
-`lagu.m4a` dan `lagu.ogg` juga diterima. Keterangan lengkap ada di
-`img/TARUH-LAGU-DI-SINI.md`.
+Berkas `img/lagu.mp3` **sudah terpasang**, tidak ada yang perlu Anda lakukan.
 
-Kalau filenya belum ada, tombolnya tidak muncul dan halaman tetap jalan normal.
+Halaman dibuka dengan layar sambutan bertuliskan "Ada sesuatu untukmu, Ayangg"
+dan sebuah tombol **Buka**. Begitu tombol itu ditekan, lagu langsung menyala dan
+layar sambutannya memudar.
 
-Satu hal yang perlu diingat: repo ini publik. Mengunggah rekaman utuh lagu
-berhak cipta ke situs publik berarti mendistribusikannya tanpa lisensi, dan
-GitHub bisa menutup repo lewat laporan DMCA. Untuk aman, ambil lagu dari
-**YouTube Audio Library** (YouTube Studio → Audio Library), **Pixabay Music**,
-atau **Free Music Archive**. Ketiganya gratis dan boleh dipakai di situs publik.
+Kenapa harus ada tombol itu? Sejak 2018, Chrome, Safari, dan Firefox memblokir
+audio yang berbunyi sendiri sebelum pengunjung menyentuh halaman. Aturan itu ada
+di browser, bukan di kode ini, dan tidak bisa dilewati — situs mana pun yang
+memaksakannya akan gagal diam-diam tanpa pesan error. Tombol Buka membuat
+ketukan pertama itu terasa wajar, jadi hasilnya sama seperti autoplay:
+lagu menyala tepat saat halaman mulai dilihat.
+
+Tombol 🎵 di pojok kanan bawah bisa dipakai untuk mematikan atau menyalakan
+lagu kapan saja.
 
 ## Kalau ada masalah
 

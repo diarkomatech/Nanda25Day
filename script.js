@@ -124,44 +124,57 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
-  /* ---------- Musik latar ---------- */
-  const musik  = document.getElementById('musik');
-  const tombol = document.getElementById('tombol-musik');
-  const ikon   = document.getElementById('ikon-musik');
+  /* ---------- Gerbang pembuka & musik latar ---------- */
+  /* Semua browser modern melarang audio berbunyi sendiri sebelum pengunjung
+     menyentuh halaman. Aturan ini tidak bisa dilewati lewat kode. Gerbang
+     pembuka dipakai supaya satu ketukan pertama itu terasa wajar — dan lagunya
+     langsung menyala begitu tombol Buka ditekan. */
+  const gerbang    = document.getElementById('gerbang');
+  const tombolBuka = document.getElementById('tombol-buka');
+  const musik      = document.getElementById('musik');
+  const tombol     = document.getElementById('tombol-musik');
+  const ikon       = document.getElementById('ikon-musik');
+
+  if (gerbang) document.body.style.overflow = 'hidden';
+
+  let dimatikanSengaja = false;
+
+  function putar() {
+    if (!musik || dimatikanSengaja) return;
+    const janji = musik.play();
+    if (janji) janji.then(() => { if (ikon) ikon.textContent = '\uD83C\uDFB5'; }).catch(() => {});
+  }
+
+  function jeda() {
+    if (!musik) return;
+    musik.pause();
+    if (ikon) ikon.textContent = '\uD83D\uDD07';
+  }
+
+  function bukaHalaman() {
+    putar();
+    if (!gerbang) return;
+    gerbang.style.opacity = '0';
+    gerbang.style.pointerEvents = 'none';
+    document.body.style.overflow = '';
+    setTimeout(function () { gerbang.remove(); }, 700);
+  }
+
+  if (tombolBuka) tombolBuka.addEventListener('click', bukaHalaman);
 
   if (musik && tombol && ikon) {
-    // Tombol hanya muncul kalau salah satu file lagunya benar-benar ada.
-    // Pakai loadedmetadata, bukan canplay, supaya cocok dengan <source> ganda.
-    musik.addEventListener('loadedmetadata', () => tombol.classList.add('tampil'), { once: true });
+    // Tombol musik muncul kalau berkas lagunya benar-benar terbaca
+    musik.addEventListener('loadedmetadata', function () {
+      tombol.classList.add('tampil');
+    }, { once: true });
 
-    let dimatikanSengaja = false;
-
-    function putar() {
-      if (dimatikanSengaja) return;
-      const janji = musik.play();
-      if (janji) janji.then(() => { ikon.textContent = '🎵'; }).catch(() => {});
-    }
-
-    function jeda() {
-      musik.pause();
-      ikon.textContent = '🔇';
-    }
-
-    // Browser memblokir suara otomatis, jadi musik mulai pada sentuhan pertama.
-    // Sengaja tanpa "once": kalau sentuhan pertama terjadi sebelum lagunya
-    // selesai dimuat, sentuhan berikutnya masih bisa memulainya.
-    // Memanggil play() saat lagu sudah berjalan tidak berefek apa-apa.
+    // Cadangan: sentuhan di mana pun tetap bisa memulai lagu
     document.addEventListener('click', putar);
 
     tombol.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (musik.paused) {
-        dimatikanSengaja = false;
-        putar();
-      } else {
-        dimatikanSengaja = true;
-        jeda();
-      }
+      if (musik.paused) { dimatikanSengaja = false; putar(); }
+      else              { dimatikanSengaja = true;  jeda();  }
     });
   }
 
